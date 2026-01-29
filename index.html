@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iqbal Brillian</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✌️</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Quicksand', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animasi transisi custom untuk menu mobile */
+        #mobileMenu {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateY(-20px);
+            opacity: 0;
+            pointer-events: none;
+        }
+        #mobileMenu.active {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-500">
+
+    <nav class="fixed w-full top-0 z-[1000] px-6 py-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center bg-white/80 dark:bg-slate-900/80 backdrop-blur-lg px-6 py-3 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl">
+            <a href="#" class="text-xl font-bold tracking-tight text-indigo-600 dark:text-indigo-400">Ibra👋</a>
+
+            <div class="hidden md:flex items-center space-x-8 font-semibold">
+                <a href="#home" class="hover:text-indigo-600 transition">Home</a>
+                <a href="#about" class="hover:text-indigo-600 transition">About</a>
+                <a href="#projects" class="hover:text-indigo-600 transition">Project</a>
+                <button onclick="toggleDarkMode()" class="bg-slate-100 dark:bg-slate-800 p-2 rounded-2xl hover:rotate-12 transition-all">
+                    <span class="dark:hidden">🌙</span><span class="hidden dark:inline">☀️</span>
+                </button>
+                <a href="#contact" class="bg-indigo-600 text-white px-6 py-2 rounded-2xl hover:bg-indigo-700 shadow-lg shadow-indigo-200 dark:shadow-none transition">Kontak</a>
+            </div>
+
+            <div class="md:hidden flex items-center gap-3">
+                <button onclick="toggleDarkMode()" class="p-2">
+                    <span class="dark:hidden">🌙</span><span class="hidden dark:inline">☀️</span>
+                </button>
+                <button onclick="toggleMenu()" class="text-slate-700 dark:text-slate-200 p-1">
+                    <svg id="menuIcon" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="absolute top-20 left-6 right-6 bg-white dark:bg-slate-900 rounded-[2rem] border border-slate-200 dark:border-slate-800 shadow-2xl md:hidden overflow-hidden">
+            <div class="p-6 flex flex-col space-y-4 text-center font-bold">
+                <a href="#home" onclick="toggleMenu()" class="py-3 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-2xl">Home</a>
+                <a href="#about" onclick="toggleMenu()" class="py-3 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-2xl">About</a>
+                <a href="#projects" onclick="toggleMenu()" class="py-3 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-2xl">Project</a>
+                <a href="#contact" onclick="toggleMenu()" class="bg-indigo-600 text-white py-4 rounded-2xl">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="pt-32 pb-20 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col items-center text-center">
+            <img src="img1.jpg" 
+     alt="Foto Profil" 
+     class="w-32 h-32 mb-6 rounded-full object-cover border-4 border-white dark:border-slate-800 shadow-xl shadow-indigo-200/50 dark:shadow-none transition-transform hover:scale-110 duration-300">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">Pelajar & <span class="text-indigo-600">UI Designer</span></h1>
+            <p class="text-slate-600 dark:text-slate-400 max-w-xl text-lg mb-8">Saya sedang belajar membangun produk digital yang keren dan fungsional. Fokus pada HTML, CSS, dan Tailwind!</p>
+            <div class="flex gap-4">
+                <a href="#projects" class="px-8 py-3 bg-slate-900 dark:bg-white dark:text-slate-900 text-white rounded-2xl font-bold hover:scale-105 transition">Cek Proyek</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 px-6">
+        <div class="max-w-4xl mx-auto bg-white dark:bg-slate-900 rounded-[3rem] p-10 shadow-sm border border-slate-100 dark:border-slate-800">
+            <h2 class="text-2xl font-bold mb-8 text-center underline decoration-indigo-500 underline-offset-8">My Skills</h2>
+            <div class="flex flex-wrap justify-center gap-3">
+                <span class="px-5 py-2 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300 rounded-full font-bold text-sm">HTML5</span>
+                <span class="px-5 py-2 bg-pink-50 dark:bg-pink-900/30 text-pink-600 dark:text-pink-300 rounded-full font-bold text-sm">Tailwind CSS</span>
+                <span class="px-5 py-2 bg-yellow-50 dark:bg-yellow-900/30 text-yellow-600 dark:text-yellow-300 rounded-full font-bold text-sm">JavaScript</span>
+                <span class="px-5 py-2 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300 rounded-full font-bold text-sm">Figma</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-20 px-6 max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold mb-12">Project 📚</h2>
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="group bg-white dark:bg-slate-900 p-4 rounded-[2.5rem] border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all duration-500">
+                <div class="bg-slate-200 dark:bg-slate-800 h-64 rounded-[2rem] mb-6 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <div class="px-4 pb-4">
+                    <h3 class="text-xl font-bold mb-2">Web Sekolah</h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm">Proyek tugas akhir sekolah membuat landing page responsif.</p>
+                </div>
+            </div>
+            <div class="group bg-white dark:bg-slate-900 p-4 rounded-[2.5rem] border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all duration-500">
+                <div class="bg-slate-200 dark:bg-slate-800 h-64 rounded-[2rem] mb-6 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=500" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <div class="px-4 pb-4">
+                    <h3 class="text-xl font-bold mb-2">To-Do List App</h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm">Aplikasi produktivitas sederhana menggunakan LocalStorage.</p>
+                </div>
+            </div>
+            <div class="group bg-white dark:bg-slate-900 p-4 rounded-[2.5rem] border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all duration-500">
+                <div class="bg-slate-200 dark:bg-slate-800 h-64 rounded-[2rem] mb-6 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=500" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <div class="px-4 pb-4">
+                    <h3 class="text-xl font-bold mb-2">To-Do List App</h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm">Aplikasi produktivitas sederhana menggunakan LocalStorage.</p>
+                </div>
+            </div>
+            <div class="group bg-white dark:bg-slate-900 p-4 rounded-[2.5rem] border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all duration-500">
+                <div class="bg-slate-200 dark:bg-slate-800 h-64 rounded-[2rem] mb-6 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=500" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <div class="px-4 pb-4">
+                    <h3 class="text-xl font-bold mb-2">To-Do List App</h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm">Aplikasi produktivitas sederhana menggunakan LocalStorage.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 px-6">
+        <div class="max-w-xl mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-8">Ayo Ngobrol!</h2>
+            <div class="space-y-4">
+                <a href="mailto:okslineitsfine@gmail.com" class="block w-full py-5 bg-white dark:bg-slate-900 rounded-[2rem] border border-slate-200 dark:border-slate-800 font-bold hover:bg-slate-50 dark:hover:bg-slate-800 transition">💌 Email: okslineitsfine@gmail.com</a>
+                <a href="https://www.instagram.com/ibraaatq/" class="block w-full py-5 bg-white dark:bg-slate-900 rounded-[2rem] border border-slate-200 dark:border-slate-800 font-bold hover:bg-slate-50 dark:hover:bg-slate-800 transition">📸 Instagram: @ibraaatq</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-10 text-center text-slate-400 text-sm italic">
+        &copy; 2026 Iqbal Brillian Taqwa
+    </footer>
+
+    <script>
+        // Logika Toggle Menu Mobile dengan Animasi
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const icon = document.getElementById('menuIcon');
+            menu.classList.toggle('active');
+            
+            if (menu.classList.contains('active')) {
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>';
+            } else {
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>';
+            }
+        }
+
+        // Logika Dark Mode Smooth
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+        }
+    </script>
+</body>
+</html>
